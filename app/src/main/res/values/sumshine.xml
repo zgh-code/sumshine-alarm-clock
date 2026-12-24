@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app icon -->
+    <color name="icon_background">#000000</color>
+    <color name="icon_line">#FF9F0A</color>
+
+    <style name="Theme.Sumshine.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/splash_black</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_black</item>
+    </style>
+
+    <!-- What shows for a moment while the app opens, matching the theme -->
+    <color name="splash_black">#000000</color>
+    <color name="splash_plum">#2A0A1B</color>
+
+    <style name="Splash.Plum" parent="Theme.Sumshine.Dark">
+        <item name="android:windowSplashScreenBackground">@color/splash_plum</item>
+    </style>
+    <style name="Splash.Black" parent="Theme.Sumshine.Dark" />
+</resources>

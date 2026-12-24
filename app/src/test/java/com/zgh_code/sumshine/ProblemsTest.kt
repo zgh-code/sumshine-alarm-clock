@@ -1,0 +1,63 @@
+/*
+ * Copyright (C) 2026 zgh-code
+ *
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+
+package com.zgh_code.sumshine
+
+import kotlin.random.Random
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ProblemsTest {
+    /** Works out the printed text by itself, multiplication first, to check the stored answer. */
+    private fun solve(text: String): Int {
+        val parts = text.split(" ")
+        var total = 0
+        var sign = 1
+        var i = 0
+        while (i < parts.size) {
+            var value = parts[i].toInt()
+            while (i + 1 < parts.size && parts[i + 1] == "×") {
+                value *= parts[i + 2].toInt()
+                i += 2
+            }
+            total += sign * value
+            if (i + 1 < parts.size) sign = if (parts[i + 1] == "+") 1 else -1
+            i += 2
+        }
+        return total
+    }
+
+    @Test
+    fun tapProblemsAreRightAndHaveFourDifferentAnswers() {
+        repeat(20_000) { seed ->
+            val p = tapProblem(Random(seed))
+            assertEquals(p.text, solve(p.text), p.answer)
+            assertEquals(p.text, 4, p.choices.toSet().size)
+            assertEquals(p.text, 1, p.choices.count { it == p.answer })
+            assertTrue(p.text, p.choices.all { it >= 0 })
+        }
+    }
+
+    @Test
+    fun typeProblemsAreRightAndFitTheKeypad() {
+        repeat(20_000) { seed ->
+            val p = typeProblem(Random(seed))
+            assertEquals(p.text, solve(p.text), p.answer)
+            assertTrue(p.text, p.answer in 1..999)
+        }
+    }
+
+    @Test
+    fun setsHaveTheRightSizeAndNoRepeats() {
+        assertEquals(0, problemSet(OffMode.NORMAL, 3).size)
+        repeat(500) { seed ->
+            for (mode in listOf(OffMode.TAP, OffMode.TYPE)) for (count in listOf(1, 2, 3, 5)) {
+                assertEquals(count, problemSet(mode, count, Random(seed)).map { it.text }.toSet().size)
+            }
+        }
+    }
+}

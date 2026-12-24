@@ -1,0 +1,47 @@
+# Sumshine
+
+A clean alarm clock for Android that can make you do math before it stops.
+
+<!-- Add screenshots here: Alarms, Bedtime, and an alarm ringing. -->
+
+## What it does
+
+- **Three ways to stop an alarm:** tap once, pick the answer to an easy sum, or type the answer to a harder one.
+- **Bedtime:** set when you sleep and wake on a dial, with an optional reminder when it's time for bed.
+- **Several alarms:** each has its own days, sound, name and way to turn it off. Hold one to copy, skip or delete it.
+- **Six dark themes.**
+- **Folding phones:** it has layouts for both screens, and keeps your place when you fold or unfold.
+
+There are no ads, accounts, tracking or sleep analysis. The app doesn't have permission to use the internet, so it can't send your data anywhere.
+
+## Permissions
+
+| Permission | Why it's needed |
+|---|---|
+| `USE_EXACT_ALARM`, `SCHEDULE_EXACT_ALARM` | Ring at the right minute |
+| `POST_NOTIFICATIONS`, `USE_FULL_SCREEN_INTENT` | Show the alarm, over the lock screen too |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SYSTEM_EXEMPTED`, `WAKE_LOCK` | Keep ringing until you turn it off |
+| `RECEIVE_BOOT_COMPLETED` | Set alarms again after a restart |
+| `VIBRATE` | Vibrate with the alarm |
+
+## Build it
+
+Open the project in Android Studio and press Run. It needs Android 12 or newer.
+
+Run the tests with:
+
+```bash
+./gradlew testDebugUnitTest
+```
+
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md).
+
+## License
+
+Copyright (C) 2026 zgh-code
+
+Sumshine is free software under the [GNU General Public License, version 3](LICENSE). It comes with no warranty.
+
+The [Barlow](https://github.com/jpt/barlow) font is under the SIL Open Font License. Its license is in `app/src/main/assets/licenses`.
