@@ -1,25 +1,26 @@
 ![Sumshine](docs/banner.png)
+A kotlin based alarm clock with no ads, no tracking and optional math problems.
 
-A clean alarm clock for Android that can make you do math before it stops.
+## What it does
 
+- **Three ways to stop an alarm:** tap once (like a normal alarm), pick the answer for an easy math sum, or type the answer to a harder problem.
+- **Bedtime:** choose your sleep and wake up times, with an optional notification when it's time for bed.
+- **Several alarms:** set as many as you need. Hold down on one to copy, skip or delete it.
+- **Six dark themes:** more will be added in future updates.
+- **Folding phones:** it has layouts for both screens, and keeps your place when you fold or unfold.
+<br>
+
+## Image preview
 <p align="center">
   <img src="docs/alarms.jpg" width="24%" alt="The Alarms page">
   <img src="docs/bedtime.jpg" width="24%" alt="The Bedtime page">
   <img src="docs/ringing.jpg" width="24%" alt="A normal alarm ringing, with a Stop button">
   <img src="docs/math.jpg" width="24%" alt="A math alarm ringing, with four answers to pick from">
 </p>
-
-## What it does
-
-- **Three ways to stop an alarm:** tap once, pick the answer to an easy sum, or type the answer to a harder one.
-- **Bedtime:** choose your sleep and wake up times, with an optional notification when it's time for bed.
-- **Several alarms:** set as many as you need. Hold down on one to copy, skip or delete it.
-- **Six dark themes:** more will be added in future updates.
-- **Folding phones:** it has layouts for both screens, and keeps your place when you fold or unfold.
-
-This was really important to me: there are no ads, accounts, tracking or sleep analysis. The app doesn't have permission to use the internet, so it can't send your data anywhere. The full code is open source, right here in this repo.
+<br>
 
 ## Permissions
+This was really important to me there are no ads, accounts, tracking or sleep analysis. The app doesn't have permission to use the internet, so it can't send your data anywhere. The full code is open source, right here in this repo.
 
 | Permission | Why it's needed |
 |---|---|
