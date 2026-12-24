@@ -1,4 +1,4 @@
-# Sumshine
+![Sumshine](docs/banner.png)
 
 A clean alarm clock for Android that can make you do math before it stops.
 
@@ -7,12 +7,12 @@ A clean alarm clock for Android that can make you do math before it stops.
 ## What it does
 
 - **Three ways to stop an alarm:** tap once, pick the answer to an easy sum, or type the answer to a harder one.
-- **Bedtime:** set when you sleep and wake on a dial, with an optional reminder when it's time for bed.
-- **Several alarms:** each has its own days, sound, name and way to turn it off. Hold one to copy, skip or delete it.
-- **Six dark themes.**
+- **Bedtime:** choose your sleep and wake up times, with an optional notification when it's time for bed.
+- **Several alarms:** set as many as you need. Hold down on one to copy, skip or delete it.
+- **Six dark themes:** more will be added in future updates.
 - **Folding phones:** it has layouts for both screens, and keeps your place when you fold or unfold.
 
-There are no ads, accounts, tracking or sleep analysis. The app doesn't have permission to use the internet, so it can't send your data anywhere.
+This was really important to me: there are no ads, accounts, tracking or sleep analysis. The app doesn't have permission to use the internet, so it can't send your data anywhere. The full code is open source, right here in this repo.
 
 ## Permissions
 
