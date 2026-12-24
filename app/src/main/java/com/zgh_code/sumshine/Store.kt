@@ -64,7 +64,9 @@ class Store private constructor(private val prefs: SharedPreferences) {
         get() = THEMES.indexOfFirst { it.name == themeName }.coerceAtLeast(0)
         set(value) { themeName = themeAt(value).name }
 
-    var problems by Pref(prefs, "problems", 3)
+    var tapProblems by Pref(prefs, "problems", 2)
+    var typeProblems by Pref(prefs, "typeProblems", 1)
+    var hardType by Pref(prefs, "hardType", false)
     var swapWrong by Pref(prefs, "swapWrong", false)
     var snoozeMinutes by Pref(prefs, "snoozeMinutes", 9)
     var buildSeconds by Pref(prefs, "buildSeconds", 30)
@@ -78,6 +80,7 @@ class Store private constructor(private val prefs: SharedPreferences) {
     fun setBed(minute: Int) { bedMinute = minute }
 
     var bedReminder by Pref(prefs, "bedReminder", false)
+    var gradient by Pref(prefs, "gradient", false)
     var napCard by Pref(prefs, "napCard", false)
 
     /** The old id of the alarm that became the bedtime alarm, until its schedule is cancelled. */

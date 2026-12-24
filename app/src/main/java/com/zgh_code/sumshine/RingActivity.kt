@@ -125,7 +125,7 @@ class RingActivity : ComponentActivity() {
 
 @Composable
 private fun EndScreen(word: String) {
-    BoxWithConstraints(Modifier.fillMaxSize().background(C.bg).safeDrawingPadding(), Alignment.Center) {
+    BoxWithConstraints(Modifier.fillMaxSize().page().safeDrawingPadding(), Alignment.Center) {
         Figures(word, ((maxWidth - 56.dp) / (word.length * 0.62f)).coerceAtMost(88.dp), color = C.accent)
     }
 }
@@ -138,7 +138,7 @@ private fun RingScreen(store: Store, early: Boolean, onOff: () -> Unit, onSnooze
             TextButton("Snooze ${store.snoozeMinutes} min", Modifier.fillMaxWidth().height(64.dp), size = 20, onClick = onSnooze)
         }
     }
-    BoxWithConstraints(Modifier.fillMaxSize().background(C.bg).safeDrawingPadding()) {
+    BoxWithConstraints(Modifier.fillMaxSize().page().safeDrawingPadding()) {
         val wide = maxWidth >= 640.dp
         when (Ring.alarm.mode) {
             OffMode.NORMAL -> NormalOff(wide, maxWidth, snooze, onOff)
@@ -195,8 +195,12 @@ private fun RingTop() {
     val total = Ring.problems.size
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Words(
-            "Problem ${(Ring.solved + 1).coerceAtMost(total)} of $total", Modifier.weight(1f),
-            size = 18, weight = FontWeight.SemiBold, color = C.muted,
+            if (total > 1) {
+                "Problem ${(Ring.solved + 1).coerceAtMost(total)} of $total"
+            } else {
+                Ring.alarm.name.ifBlank { "Alarm" }
+            },
+            Modifier.weight(1f), size = 18, weight = FontWeight.SemiBold, color = C.muted, maxLines = 1,
         )
         Words(timeText(now), size = 18, weight = FontWeight.SemiBold, color = C.muted)
     }

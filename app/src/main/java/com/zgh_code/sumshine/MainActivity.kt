@@ -205,7 +205,7 @@ private fun App() {
         endSnooze = { endSnooze(context) },
     )
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(C.bg)) {
+    BoxWithConstraints(Modifier.fillMaxSize().page()) {
         val wide = maxWidth >= 640.dp
         val half = maxWidth / 2
         val alarm = shown()

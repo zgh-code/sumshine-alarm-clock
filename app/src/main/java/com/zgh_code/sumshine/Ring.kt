@@ -40,7 +40,8 @@ object Ring {
     /** Sets up fresh problems without ringing, for turning off a snooze early. */
     fun load(store: Store, alarm: Alarm) {
         this.alarm = alarm
-        problems = problemSet(alarm.mode, store.problems)
+        val count = if (alarm.mode == OffMode.TYPE) store.typeProblems else store.tapProblems
+        problems = problemSet(alarm.mode, count, hard = store.hardType)
         solved = 0
     }
 

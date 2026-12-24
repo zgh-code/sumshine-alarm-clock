@@ -123,7 +123,8 @@ fun EditPane(
                 ModeCard("Tap math", "7 + 8", alarm.mode == OffMode.TAP, Modifier.weight(1f)) {
                     edit { copy(mode = OffMode.TAP) }
                 }
-                ModeCard("Type math", "27 + 15", alarm.mode == OffMode.TYPE, Modifier.weight(1f)) {
+                val typed = if (store.hardType) "14 × 3 + 6" else "27 + 15"
+                ModeCard("Type math", typed, alarm.mode == OffMode.TYPE, Modifier.weight(1f)) {
                     edit { copy(mode = OffMode.TYPE) }
                 }
             }

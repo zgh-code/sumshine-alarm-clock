@@ -84,17 +84,13 @@ fun SettingsScreen(store: Store, onReminder: (Boolean) -> Unit, onBack: () -> Un
             Panel {
                 SwitchRow("Nap card on the alarms page", store.napCard) { store.napCard = it }
                 Line()
+                SwitchRow("Gradient background", store.gradient) { store.gradient = it }
+                Line()
                 SwitchRow("Remind me at bedtime", store.bedReminder, onReminder)
             }
 
             Heading("Alarms")
             Panel {
-                OptionRow("Problems to solve", "${store.problems}", open == "problems", { toggle("problems") }) {
-                    Choices(PROBLEMS.map { "$it" }, PROBLEMS.indexOf(store.problems)) { store.problems = PROBLEMS[it] }
-                }
-                Line()
-                SwitchRow("Tap math: new problem after a mistake", store.swapWrong) { store.swapWrong = it }
-                Line()
                 OptionRow("Snooze for", "${store.snoozeMinutes} min", open == "snooze", { toggle("snooze") }) {
                     Choices(SNOOZES.map { "$it min" }, SNOOZES.indexOf(store.snoozeMinutes)) {
                         store.snoozeMinutes = SNOOZES[it]
@@ -117,6 +113,28 @@ fun SettingsScreen(store: Store, onReminder: (Boolean) -> Unit, onBack: () -> Un
                 }
                 Line()
                 SwitchRow("Vibrate with the alarm", store.vibrate) { store.vibrate = it }
+            }
+
+            Heading("Tap math")
+            Panel {
+                OptionRow("Problems to solve", "${store.tapProblems}", open == "tap", { toggle("tap") }) {
+                    Choices(PROBLEMS.map { "$it" }, PROBLEMS.indexOf(store.tapProblems)) {
+                        store.tapProblems = PROBLEMS[it]
+                    }
+                }
+                Line()
+                SwitchRow("New problem after a mistake", store.swapWrong) { store.swapWrong = it }
+            }
+
+            Heading("Type math")
+            Panel {
+                OptionRow("Problems to solve", "${store.typeProblems}", open == "type", { toggle("type") }) {
+                    Choices(PROBLEMS.map { "$it" }, PROBLEMS.indexOf(store.typeProblems)) {
+                        store.typeProblems = PROBLEMS[it]
+                    }
+                }
+                Line()
+                SwitchRow("Harder problems", store.hardType) { store.hardType = it }
             }
 
             Heading("Will it ring?")

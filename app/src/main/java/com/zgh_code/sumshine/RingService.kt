@@ -76,6 +76,11 @@ class RingService : Service() {
         if (!already) {
             if (kind != Alarms.SNOOZE) store.autoSnoozes = 0
             Ring.begin(store, kind, alarm)
+        } else if (kind != Alarms.TEST && (Ring.kind == Alarms.TEST || alarm.mode > Ring.alarm.mode)) {
+            // Two at once: the one that is harder to turn off wins, so an easy one can't cancel its math.
+            Ring.begin(store, kind, alarm)
+            main.removeCallbacks(giveUp)
+            main.postDelayed(giveUp, RING_LIMIT)
         }
         ServiceCompat.startForeground(
             this, NOTE_ID, notification(),

@@ -52,24 +52,58 @@ fun typeProblem(random: Random): Problem = when (random.nextInt(3)) {
     }
 }
 
-/** Returns a problem for an alarm with math. */
-private fun problem(mode: OffMode, random: Random): Problem =
-    if (mode == OffMode.TAP) tapProblem(random) else typeProblem(random)
+/** Returns a much harder problem to type, usually with two steps, whose answer is from 1 to 999. */
+fun hardProblem(random: Random): Problem = when (random.nextInt(3)) {
+    0 -> {
+        val a = random.nextInt(11, 20)
+        val b = random.nextInt(3, 10)
+        val c = random.nextInt(2, 20)
+        Problem("$a × $b + $c", a * b + c)
+    }
+    1 -> {
+        val a = random.nextInt(51, 100)
+        val b = random.nextInt(14, 49)
+        Problem("$a − $b", a - b)
+    }
+    else -> {
+        val a = random.nextInt(6, 13)
+        val b = random.nextInt(4, 10)
+        val c = random.nextInt(2, 20)
+        Problem("$a × $b − $c", a * b - c)
+    }
+}
+
+/** Returns a problem for an alarm with math. Only typed ones can be [hard]. */
+private fun problem(mode: OffMode, hard: Boolean, random: Random): Problem = when {
+    mode == OffMode.TAP -> tapProblem(random)
+    hard -> hardProblem(random)
+    else -> typeProblem(random)
+}
 
 /** Returns a problem that isn't one of the [seen] ones. */
-fun freshProblem(mode: OffMode, seen: List<Problem>, random: Random = Random.Default): Problem {
+fun freshProblem(
+    mode: OffMode,
+    seen: List<Problem>,
+    random: Random = Random.Default,
+    hard: Boolean = false,
+): Problem {
     while (true) {
-        val next = problem(mode, random)
+        val next = problem(mode, hard, random)
         if (seen.none { it.text == next.text }) return next
     }
 }
 
 /** Returns [count] different problems, or none if the alarm has no math. */
-fun problemSet(mode: OffMode, count: Int, random: Random = Random.Default): List<Problem> {
+fun problemSet(
+    mode: OffMode,
+    count: Int,
+    random: Random = Random.Default,
+    hard: Boolean = false,
+): List<Problem> {
     if (mode == OffMode.NORMAL) return emptyList()
     val set = LinkedHashMap<String, Problem>()
     while (set.size < count) {
-        val next = problem(mode, random)
+        val next = problem(mode, hard, random)
         set[next.text] = next
     }
     return set.values.toList()

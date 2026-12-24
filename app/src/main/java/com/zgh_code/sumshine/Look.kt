@@ -38,11 +38,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.FirstBaseline
@@ -81,12 +84,19 @@ val Soft: Shape = RoundedCornerShape(10.dp)
 /** The corner for things inside cards and buttons. */
 val Small: Shape = RoundedCornerShape(6.dp)
 
+/** The background of a page, tinted at the top if the gradient is switched on. */
+fun Modifier.page(): Modifier = drawWithCache {
+    val fill = if (C.gradient == 0f) SolidColor(C.bg) else Brush.verticalGradient(0f to C.top, 0.6f to C.bg)
+    onDrawBehind { drawRect(fill) }
+}
+
 /** Applies the chosen theme, and fades slowly to a new one when it changes. */
 @Composable
 fun SumshineTheme(store: Store, content: @Composable () -> Unit) {
     val target = themeAt(store.theme)
     remember {
         C.now = target
+        C.gradient = if (store.gradient) 1f else 0f
         true
     }
     val activity = LocalActivity.current
@@ -99,6 +109,10 @@ fun SumshineTheme(store: Store, content: @Composable () -> Unit) {
         }
         C.now = target
         activity?.window?.decorView?.setBackgroundColor(target.bg.toArgb())
+    }
+    LaunchedEffect(store.gradient) {
+        val to = if (store.gradient) 1f else 0f
+        if (C.gradient != to) animate(C.gradient, to, animationSpec = tween(900)) { value, _ -> C.gradient = value }
     }
     MaterialTheme(
         colorScheme = darkColorScheme(

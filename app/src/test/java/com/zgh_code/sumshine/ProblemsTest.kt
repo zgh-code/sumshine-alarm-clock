@@ -53,6 +53,24 @@ class ProblemsTest {
     }
 
     @Test
+    fun hardProblemsAreRightAndFitTheKeypad() {
+        repeat(20_000) { seed ->
+            val p = hardProblem(Random(seed))
+            assertEquals(p.text, solve(p.text), p.answer)
+            assertTrue(p.text, p.answer in 1..999)
+        }
+    }
+
+    @Test
+    fun onlyTypedProblemsCanBeHard() {
+        fun steps(mode: OffMode, hard: Boolean) =
+            problemSet(mode, 50, Random(1), hard).maxOf { it.text.split(" ").size }
+        assertEquals(5, steps(OffMode.TYPE, true))
+        assertEquals(3, steps(OffMode.TYPE, false))
+        assertEquals(3, steps(OffMode.TAP, true))
+    }
+
+    @Test
     fun freshProblemsAreNotOnesAlreadySeen() {
         repeat(5_000) { seed ->
             for (mode in listOf(OffMode.TAP, OffMode.TYPE)) {

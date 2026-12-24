@@ -147,6 +147,8 @@ object Alarms {
             when {
                 !alarm.on -> alarm
                 justMissed(alarm.ringAt) -> if (put(context, WAKE, alarm.id, soon)) alarm.copy(ringAt = soon) else alarm
+                // About to ring, perhaps because it was missed. Planning it again would skip to the next day.
+                alarm.ringAt in now..soon -> alarm.also { put(context, WAKE, it.id, it.ringAt) }
                 // Due this very moment, so leave it alone to ring.
                 late in 0L..60_000L -> alarm
                 // A one-off that is long gone.
