@@ -26,27 +26,27 @@ data class Palette(
 )
 
 /** Returns a theme with one bright colour on black. */
-private fun onBlack(name: String, accent: Color) = Palette(
+private fun onBlack(name: String, accent: Color, onAccent: Color = Color(0xFF000000)) = Palette(
     name, Color(0xFF000000), Color(0xFF1C1C1E), Color(0xFF38383A), Color(0xFF39393D),
-    Color(0xFFFFFFFF), Color(0xFFA1A1A8), accent, Color(0xFF000000),
+    Color(0xFFFFFFFF), Color(0xFFA1A1A8), accent, onAccent,
 )
 
 /** Every theme, starting with the default. A new one may also need a style in [splashFor]. */
 val THEMES = listOf(
     onBlack("Orange", Color(0xFFFF9F0A)),
-    Palette(
-        "Plum", Color(0xFF2A0A1B), Color(0xFF431429), Color(0xFF652944), Color(0xFF6B2F4A),
-        Color(0xFFFFF1F4), Color(0xFFE0AFC0), Color(0xFF5CE0C4), Color(0xFF06231D),
-    ),
+    onBlack("Red", Color(0xFFC8141C), Color(0xFFFFFFFF)),
     onBlack("Pink", Color(0xFFFF6482)),
     onBlack("Green", Color(0xFF30DB5B)),
-    onBlack("Blue", Color(0xFF409CFF)),
-    onBlack("Purple", Color(0xFFDA8FFF)),
+    onBlack("Blue", Color(0xFF2B6BFF), Color(0xFFFFFFFF)),
+    Palette(
+        "Grey", Color(0xFF232427), Color(0xFF323438), Color(0xFF4B4E54), Color(0xFF565960),
+        Color(0xFFFFFFFF), Color(0xFFB9BCC3), Color(0xFFD5D8DE), Color(0xFF17181A),
+    ),
 )
 
 /** Returns the style for the screen shown while the app opens. */
 fun splashFor(index: Int): Int = when (themeAt(index).name) {
-    "Plum" -> R.style.Splash_Plum
+    "Grey" -> R.style.Splash_Grey
     else -> R.style.Splash_Black
 }
 

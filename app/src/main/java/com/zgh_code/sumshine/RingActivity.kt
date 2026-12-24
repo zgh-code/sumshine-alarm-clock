@@ -142,7 +142,7 @@ private fun RingScreen(store: Store, early: Boolean, onOff: () -> Unit, onSnooze
         val wide = maxWidth >= 640.dp
         when (Ring.alarm.mode) {
             OffMode.NORMAL -> NormalOff(wide, maxWidth, snooze, onOff)
-            OffMode.TAP -> TapOff(wide, maxWidth, snooze, onOff)
+            OffMode.TAP -> TapOff(wide, maxWidth, store.swapWrong, snooze, onOff)
             OffMode.TYPE -> TypeOff(wide, maxWidth, snooze, onOff)
         }
     }
@@ -222,8 +222,15 @@ private fun questionSize(text: String, width: Dp, most: Dp): Dp =
     (width / (text.length * 0.51f)).coerceAtMost(most)
 
 @Composable
-private fun TapOff(wide: Boolean, width: Dp, snooze: @Composable () -> Unit, onOff: () -> Unit) {
+private fun TapOff(
+    wide: Boolean,
+    width: Dp,
+    swapWrong: Boolean,
+    snooze: @Composable () -> Unit,
+    onOff: () -> Unit,
+) {
     val problem = Ring.problems.getOrNull(Ring.solved) ?: return
+    var misses by remember(Ring.solved) { mutableIntStateOf(0) }
     var wrong by remember(problem) { mutableStateOf(setOf<Int>()) }
     val view = LocalView.current
 
@@ -233,16 +240,21 @@ private fun TapOff(wide: Boolean, width: Dp, snooze: @Composable () -> Unit, onO
             if (Ring.solved + 1 >= Ring.problems.size) onOff() else Ring.solved += 1
         } else {
             view.performHapticFeedback(HapticFeedbackConstants.REJECT)
-            wrong = wrong + answer
+            misses += 1
+            if (swapWrong) Ring.swap() else wrong = wrong + answer
         }
     }
 
     val inner = (if (wide) width / 2 else width) - 56.dp
     val question: @Composable () -> Unit = {
         Column {
-            Question(problem.text, questionSize(problem.text, inner, 112.dp), wrong.size)
+            Question(problem.text, questionSize(problem.text, inner, 112.dp), misses)
             Words(
-                if (wrong.isEmpty()) "Tap the answer" else "Not that one. Try again.",
+                when {
+                    misses == 0 -> "Tap the answer"
+                    swapWrong -> "Not that one. Here's a new one."
+                    else -> "Not that one. Try again."
+                },
                 Modifier.padding(top = 20.dp).semantics { liveRegion = LiveRegionMode.Polite },
                 size = 19, color = C.muted,
             )

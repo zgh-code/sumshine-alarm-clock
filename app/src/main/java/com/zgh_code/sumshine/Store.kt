@@ -65,6 +65,7 @@ class Store private constructor(private val prefs: SharedPreferences) {
         set(value) { themeName = themeAt(value).name }
 
     var problems by Pref(prefs, "problems", 3)
+    var swapWrong by Pref(prefs, "swapWrong", false)
     var snoozeMinutes by Pref(prefs, "snoozeMinutes", 9)
     var buildSeconds by Pref(prefs, "buildSeconds", 30)
     var vibrate by Pref(prefs, "vibrate", true)
@@ -92,6 +93,7 @@ class Store private constructor(private val prefs: SharedPreferences) {
             fromVersion1(prefs)
             fromVersion2(prefs)
             fromVersion4(prefs)
+            fromVersion11(prefs)
             Store(prefs).also { instance = it }
         }
 
@@ -152,6 +154,16 @@ class Store private constructor(private val prefs: SharedPreferences) {
                 .putString("themeName", names.getOrElse(prefs.getInt("theme", 0)) { "Orange" })
                 .remove("theme")
                 .commit()
+        }
+
+        /** Moves anyone on a theme that is gone to the one that took its place. */
+        private fun fromVersion11(prefs: SharedPreferences) {
+            val name = when (prefs.getString("themeName", null)) {
+                "Plum" -> "Red"
+                "Purple" -> "Grey"
+                else -> return
+            }
+            prefs.edit().putString("themeName", name).commit()
         }
     }
 }

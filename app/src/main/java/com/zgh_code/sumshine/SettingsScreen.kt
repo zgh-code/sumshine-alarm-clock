@@ -93,6 +93,8 @@ fun SettingsScreen(store: Store, onReminder: (Boolean) -> Unit, onBack: () -> Un
                     Choices(PROBLEMS.map { "$it" }, PROBLEMS.indexOf(store.problems)) { store.problems = PROBLEMS[it] }
                 }
                 Line()
+                SwitchRow("Tap math: new problem after a mistake", store.swapWrong) { store.swapWrong = it }
+                Line()
                 OptionRow("Snooze for", "${store.snoozeMinutes} min", open == "snooze", { toggle("snooze") }) {
                     Choices(SNOOZES.map { "$it min" }, SNOOZES.indexOf(store.snoozeMinutes)) {
                         store.snoozeMinutes = SNOOZES[it]

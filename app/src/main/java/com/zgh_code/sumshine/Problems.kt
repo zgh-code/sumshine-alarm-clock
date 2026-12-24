@@ -29,24 +29,38 @@ fun tapProblem(random: Random): Problem {
     return Problem("$a $sign $b", answer, (wrong + answer).shuffled(random))
 }
 
-/** Returns a harder problem whose answer is from 1 to 999. */
+/**
+ * Returns a problem to work out and type, whose answer is from 1 to 99.
+ *
+ * It never has more than one step, because it has to be fair to someone who is half asleep.
+ */
 fun typeProblem(random: Random): Problem = when (random.nextInt(3)) {
     0 -> {
-        val a = random.nextInt(11, 20)
-        val b = random.nextInt(3, 10)
-        val c = random.nextInt(2, 20)
-        Problem("$a × $b + $c", a * b + c)
+        val a = random.nextInt(13, 50)
+        val b = random.nextInt(4, 20)
+        Problem("$a + $b", a + b)
     }
     1 -> {
-        val a = random.nextInt(51, 100)
-        val b = random.nextInt(14, 49)
+        val a = random.nextInt(21, 60)
+        val b = random.nextInt(4, 16)
         Problem("$a − $b", a - b)
     }
     else -> {
-        val a = random.nextInt(6, 13)
-        val b = random.nextInt(4, 10)
-        val c = random.nextInt(2, 20)
-        Problem("$a × $b − $c", a * b - c)
+        val a = random.nextInt(3, 10)
+        val b = random.nextInt(2, 6)
+        Problem("$a × $b", a * b)
+    }
+}
+
+/** Returns a problem for an alarm with math. */
+private fun problem(mode: OffMode, random: Random): Problem =
+    if (mode == OffMode.TAP) tapProblem(random) else typeProblem(random)
+
+/** Returns a problem that isn't one of the [seen] ones. */
+fun freshProblem(mode: OffMode, seen: List<Problem>, random: Random = Random.Default): Problem {
+    while (true) {
+        val next = problem(mode, random)
+        if (seen.none { it.text == next.text }) return next
     }
 }
 
@@ -55,7 +69,7 @@ fun problemSet(mode: OffMode, count: Int, random: Random = Random.Default): List
     if (mode == OffMode.NORMAL) return emptyList()
     val set = LinkedHashMap<String, Problem>()
     while (set.size < count) {
-        val next = if (mode == OffMode.TAP) tapProblem(random) else typeProblem(random)
+        val next = problem(mode, random)
         set[next.text] = next
     }
     return set.values.toList()

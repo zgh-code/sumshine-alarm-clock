@@ -123,7 +123,7 @@ fun EditPane(
                 ModeCard("Tap math", "7 + 8", alarm.mode == OffMode.TAP, Modifier.weight(1f)) {
                     edit { copy(mode = OffMode.TAP) }
                 }
-                ModeCard("Type math", "14 × 3 + 6", alarm.mode == OffMode.TYPE, Modifier.weight(1f)) {
+                ModeCard("Type math", "27 + 15", alarm.mode == OffMode.TYPE, Modifier.weight(1f)) {
                     edit { copy(mode = OffMode.TYPE) }
                 }
             }

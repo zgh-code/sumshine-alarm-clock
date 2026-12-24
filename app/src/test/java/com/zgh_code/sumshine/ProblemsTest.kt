@@ -43,11 +43,24 @@ class ProblemsTest {
     }
 
     @Test
-    fun typeProblemsAreRightAndFitTheKeypad() {
+    fun typeProblemsAreRightAndHaveOneStep() {
         repeat(20_000) { seed ->
             val p = typeProblem(Random(seed))
             assertEquals(p.text, solve(p.text), p.answer)
-            assertTrue(p.text, p.answer in 1..999)
+            assertTrue(p.text, p.answer in 1..99)
+            assertEquals(p.text, 3, p.text.split(" ").size)
+        }
+    }
+
+    @Test
+    fun freshProblemsAreNotOnesAlreadySeen() {
+        repeat(5_000) { seed ->
+            for (mode in listOf(OffMode.TAP, OffMode.TYPE)) {
+                val set = problemSet(mode, 5, Random(seed))
+                val next = freshProblem(mode, set, Random(seed))
+                assertTrue(next.text, set.none { it.text == next.text })
+                assertEquals(next.text, if (mode == OffMode.TAP) 4 else 0, next.choices.size)
+            }
         }
     }
 

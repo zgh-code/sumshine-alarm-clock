@@ -44,6 +44,12 @@ object Ring {
         solved = 0
     }
 
+    /** Swaps the problem on screen for a new one, and keeps the ones already solved. */
+    fun swap() {
+        val next = freshProblem(alarm.mode, problems)
+        problems = problems.mapIndexed { i, old -> if (i == solved) next else old }
+    }
+
     /** Ends the ring. */
     fun end() {
         active = false
