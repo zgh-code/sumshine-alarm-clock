@@ -2,7 +2,12 @@
 
 A clean alarm clock for Android that can make you do math before it stops.
 
-<!-- Add screenshots here: Alarms, Bedtime, and an alarm ringing. -->
+<p align="center">
+  <img src="docs/alarms.jpg" width="24%" alt="The Alarms page">
+  <img src="docs/bedtime.jpg" width="24%" alt="The Bedtime page">
+  <img src="docs/ringing.jpg" width="24%" alt="A normal alarm ringing, with a Stop button">
+  <img src="docs/math.jpg" width="24%" alt="A math alarm ringing, with four answers to pick from">
+</p>
 
 ## What it does
 
