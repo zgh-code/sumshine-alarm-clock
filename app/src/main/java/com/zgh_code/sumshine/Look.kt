@@ -93,7 +93,7 @@ fun Modifier.page(): Modifier = drawWithCache {
 /** Applies the chosen theme, and fades slowly to a new one when it changes. */
 @Composable
 fun SumshineTheme(store: Store, content: @Composable () -> Unit) {
-    val target = themeAt(store.theme)
+    val target = themeAt(store.theme, store.gradient)
     remember {
         C.now = target
         C.gradient = if (store.gradient) 1f else 0f

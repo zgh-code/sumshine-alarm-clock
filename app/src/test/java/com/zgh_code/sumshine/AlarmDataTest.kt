@@ -72,4 +72,23 @@ class AlarmDataTest {
         assertTrue(sameSettings(a, a.copy(on = false, ringAt = 0, skip = 9)))
         assertFalse(sameSettings(a, a.copy(name = "Gym")))
     }
+
+    @Test
+    fun theWidgetShowsWhateverRingsFirst() {
+        val now = ZonedDateTime.now().toInstant().toEpochMilli()
+        val hour = 3_600_000L
+        val alarm = Alarm(id = 1, name = "Class", ringAt = now + 3 * hour)
+        assertEquals(null, nextUp(emptyList(), 0L, 0L, now))
+        assertEquals(null, nextUp(listOf(alarm.copy(on = false)), now - hour, 0L, now))
+        assertEquals(alarm.ringAt, nextUp(listOf(alarm), 0L, 0L, now)?.at)
+        assertTrue(nextUp(listOf(alarm), 0L, 0L, now)!!.line.endsWith("day, Class"))
+        assertEquals("Snoozed", nextUp(listOf(alarm), now + hour, now + 2 * hour, now)?.line)
+        assertEquals("Nap", nextUp(listOf(alarm), 0L, now + 2 * hour, now)?.line)
+    }
+
+    @Test
+    fun theUpcomingNotificationNamesTheAlarm() {
+        assertEquals("Wake up, 7:10am", soonNote(Alarm(minute = 430, name = "Wake up")))
+        assertEquals("1:05pm", soonNote(Alarm(minute = 785)))
+    }
 }

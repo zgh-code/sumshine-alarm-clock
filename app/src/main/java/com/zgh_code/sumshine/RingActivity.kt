@@ -103,8 +103,13 @@ class RingActivity : ComponentActivity() {
 
     private fun turnedOff() {
         if (ending.isNotEmpty()) return
-        ending = if (Ring.isNap) "Nap over." else "Morning."
-        if (early) Alarms.clearSnooze(this) else startService(RingService.intent(this, RingService.STOP))
+        if (early) {
+            Alarms.clearSnooze(this)
+            Alarms.done(this, Ring.alarm)
+            finishAndRemoveTask()
+        } else {
+            startService(RingService.intent(this, RingService.STOP))
+        }
     }
 
     private fun snooze() {
@@ -397,6 +402,7 @@ fun endSnooze(context: Context) {
     val alarm = store.snoozed
     if (alarm.mode == OffMode.NORMAL) {
         Alarms.clearSnooze(context)
+        Alarms.done(context, alarm)
     } else if (!Ring.active) {
         Ring.load(store, alarm)
         context.startActivity(RingActivity.intent(context, early = true))

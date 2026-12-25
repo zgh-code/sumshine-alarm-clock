@@ -203,6 +203,7 @@ private fun App() {
             showMenu("Nap", "How long?", NAPS.map { minutes -> "$minutes min" to { store.napMinutes = minutes } })
         },
         endSnooze = { endSnooze(context) },
+        awake = { Alarms.endCheck(context) },
     )
 
     BoxWithConstraints(Modifier.fillMaxSize().page()) {
@@ -230,7 +231,7 @@ private fun App() {
         Crossfade(tab, animationSpec = tween(600), label = "tab") { which ->
             when (which) {
                 Tab.BEDTIME -> BedtimeScreen(store, wide, ::turn, ::remind) { tab = Tab.ALARMS }
-                Tab.SETTINGS -> SettingsScreen(store, ::remind) { tab = Tab.ALARMS }
+                Tab.SETTINGS -> SettingsScreen(store, ::remind, ::askOnce) { tab = Tab.ALARMS }
                 Tab.ALARMS -> if (wide) {
                     Row(Modifier.fillMaxSize().safeDrawingPadding()) {
                         AlarmsPane(store, alarm.id.takeIf { it != 0 }, actions, Modifier.weight(1f))

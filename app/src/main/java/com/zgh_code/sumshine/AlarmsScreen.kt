@@ -64,6 +64,7 @@ class AlarmActions(
     val cancelNap: () -> Unit,
     val holdNap: () -> Unit,
     val endSnooze: () -> Unit,
+    val awake: () -> Unit,
 )
 
 /** The alarms page: bedtime on top, other alarms below, and a nap card if it is switched on. */
@@ -111,6 +112,11 @@ fun AlarmsPane(store: Store, picked: Int?, actions: AlarmActions, modifier: Modi
         if (snoozing) {
             item(key = "snooze", span = { GridItemSpan(maxLineSpan) }) {
                 NoteCard("Snoozed until ${timeText(store.snoozeAt.toTime())}", "Turn off", actions.endSnooze)
+            }
+        }
+        if (store.asked) {
+            item(key = "awake", span = { GridItemSpan(maxLineSpan) }) {
+                NoteCard("Still awake?", "I'm up", actions.awake)
             }
         }
         item(key = "bedtime", span = { GridItemSpan(maxLineSpan) }) {

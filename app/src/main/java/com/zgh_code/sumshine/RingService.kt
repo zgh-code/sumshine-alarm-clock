@@ -54,7 +54,7 @@ class RingService : Service() {
         when (intent?.action) {
             RING -> ring(intent.getIntExtra(Alarms.KIND, Alarms.WAKE), intent.getIntExtra(Alarms.ID, 0))
             SNOOZE -> if (Ring.active) snooze() else stopSelf()
-            STOP -> stopRinging()
+            STOP -> if (Ring.active) stopRinging() else stopSelf()
             else -> if (!Ring.active) stopSelf()
         }
         return START_REDELIVER_INTENT
@@ -65,6 +65,7 @@ class RingService : Service() {
         val alarm = when (kind) {
             Alarms.NAP -> Alarm(id = Ring.NAP_ID, name = "Nap", mode = store.napMode)
             Alarms.SNOOZE -> store.snoozed
+            Alarms.CHECK -> store.checked
             Alarms.TEST -> (soonest(store.alarms, System.currentTimeMillis()) ?: Alarm()).copy(snooze = false)
             else -> store.alarm(id) ?: Alarm()
         }
@@ -73,6 +74,7 @@ class RingService : Service() {
             Alarms.NAP -> store.napAt = 0L
             Alarms.SNOOZE -> store.snoozeAt = 0L
         }
+        if (kind == Alarms.WAKE || kind == Alarms.SNOOZE || kind == Alarms.CHECK) Alarms.endCheck(this)
         if (!already) {
             if (kind != Alarms.SNOOZE) store.autoSnoozes = 0
             Ring.begin(store, kind, alarm)
@@ -87,13 +89,14 @@ class RingService : Service() {
             if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED else 0,
         )
         if (Ring.appVisible) startActivity(RingActivity.intent(this))
-        if (already) return
+        if (already) return NextAlarmWidget.refresh(this)
 
         holdAwake(this)
         takeFocus()
         play(alarm.soundUri)
         if (store.vibrate) vibrate()
         main.postDelayed(giveUp, RING_LIMIT)
+        NextAlarmWidget.refresh(this)
     }
 
     private fun play(uri: String) {
@@ -189,6 +192,7 @@ class RingService : Service() {
 
     private fun stopRinging() {
         store.autoSnoozes = 0
+        if (Ring.kind != Alarms.TEST) Alarms.done(this, Ring.alarm)
         quiet()
     }
 

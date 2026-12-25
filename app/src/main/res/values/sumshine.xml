@@ -4,6 +4,12 @@
     <color name="icon_background">#000000</color>
     <color name="icon_line">#FF9F0A</color>
 
+    <!-- The home screen widget -->
+    <string name="widget_name">Next alarm</string>
+    <string name="widget_about">Shows when your next alarm rings</string>
+    <string name="widget_sample_day">Friday</string>
+    <string name="widget_sample_time">7:00 AM</string>
+
     <style name="Theme.Sumshine.Dark" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/splash_black</item>
         <item name="android:windowSplashScreenBackground">@color/splash_black</item>
@@ -11,7 +17,7 @@
 
     <!-- What shows for a moment while the app opens, matching the theme -->
     <color name="splash_black">#000000</color>
-    <color name="splash_grey">#232427</color>
+    <color name="splash_grey">#161719</color>
 
     <style name="Splash.Grey" parent="Theme.Sumshine.Dark">
         <item name="android:windowSplashScreenBackground">@color/splash_grey</item>

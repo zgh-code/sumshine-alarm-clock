@@ -47,6 +47,26 @@ fun sameSettings(a: Alarm, b: Alarm): Boolean =
 fun soonest(alarms: List<Alarm>, now: Long): Alarm? =
     alarms.filter { it.on && it.ringAt > now }.minByOrNull { it.ringAt }
 
+/** What rings next, and the [line] of text that goes with it. */
+data class NextUp(val at: Long, val line: String)
+
+/** Returns whatever rings first out of the alarms, the snooze and the nap, or null if nothing will. */
+fun nextUp(alarms: List<Alarm>, snoozeAt: Long, napAt: Long, now: Long): NextUp? {
+    val alarm = soonest(alarms, now)?.let {
+        val day = it.ringAt.toTime().dayOfWeek.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
+        NextUp(it.ringAt, if (it.name.isBlank()) day else "$day, ${it.name}")
+    }
+    return listOfNotNull(alarm, NextUp(snoozeAt, "Snoozed"), NextUp(napAt, "Nap"))
+        .filter { it.at > now }
+        .minByOrNull { it.at }
+}
+
+/** Returns the text of the notification before an alarm, such as "Wake up, 7:10am". */
+fun soonNote(alarm: Alarm): String {
+    val time = clockText(alarm.minute) + halfText(alarm.minute).lowercase()
+    return if (alarm.name.isBlank()) time else "${alarm.name}, $time"
+}
+
 /** Returns every alarm but the bedtime one, by time of day. */
 fun others(alarms: List<Alarm>): List<Alarm> =
     alarms.filter { !it.isBedtime }.sortedWith(compareBy({ it.minute }, { it.id }))

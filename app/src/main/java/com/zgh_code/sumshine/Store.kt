@@ -58,6 +58,20 @@ class Store private constructor(private val prefs: SharedPreferences) {
         set(value) { snoozedText = encodeAlarms(listOf(value)) }
     var autoSnoozes by Pref(prefs, "autoSnoozes", 0)
 
+    /** How long after an alarm to ask if you are still awake, or 0 to never ask. */
+    var awakeMinutes by Pref(prefs, "awakeMinutes", 0)
+
+    /** When that question comes up, or 0 if there isn't one waiting. */
+    var askAt by Pref(prefs, "askAt", 0L)
+    var asked by Pref(prefs, "asked", false)
+    private var checkedText by Pref(prefs, "checked", "")
+    var checked: Alarm
+        get() = decodeAlarms(checkedText).firstOrNull() ?: Alarm()
+        set(value) { checkedText = encodeAlarms(listOf(value)) }
+
+    /** Whether to show a quiet notification 15 minutes before an alarm. */
+    var soonNotice by Pref(prefs, "soonNotice", false)
+
     // Saved by name, so adding or moving a theme never changes the one that was picked.
     private var themeName by Pref(prefs, "themeName", THEMES[0].name)
     var theme: Int

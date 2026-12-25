@@ -49,11 +49,12 @@ import kotlinx.coroutines.delay
 
 private val PROBLEMS = listOf(1, 2, 3, 5)
 private val SNOOZES = listOf(5, 9, 15, 20)
+private val AWAKES = listOf(0, 3, 5, 10)
 private val BUILDS = listOf(0, 15, 30, 60)
 
 /** The Settings page. */
 @Composable
-fun SettingsScreen(store: Store, onReminder: (Boolean) -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(store: Store, onReminder: (Boolean) -> Unit, askToNotify: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val activity = LocalActivity.current
     val checks by Troubles.watch(context)
@@ -72,8 +73,9 @@ fun SettingsScreen(store: Store, onReminder: (Boolean) -> Unit, onBack: () -> Un
             THEMES.indices.chunked(3).forEach { three ->
                 Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     three.forEach { i ->
-                        Swatch(THEMES[i], i == store.theme, Modifier.weight(1f)) {
+                        Swatch(themeAt(i, store.gradient), i == store.theme, Modifier.weight(1f)) {
                             store.theme = i
+                            NextAlarmWidget.refresh(context)
                             activity?.splashScreen?.setSplashScreenTheme(splashFor(i))
                         }
                     }
@@ -84,7 +86,10 @@ fun SettingsScreen(store: Store, onReminder: (Boolean) -> Unit, onBack: () -> Un
             Panel {
                 SwitchRow("Nap card on the alarms page", store.napCard) { store.napCard = it }
                 Line()
-                SwitchRow("Gradient background", store.gradient) { store.gradient = it }
+                SwitchRow("Gradient background", store.gradient) {
+                    store.gradient = it
+                    NextAlarmWidget.refresh(context)
+                }
                 Line()
                 SwitchRow("Remind me at bedtime", store.bedReminder, onReminder)
             }
@@ -113,6 +118,22 @@ fun SettingsScreen(store: Store, onReminder: (Boolean) -> Unit, onBack: () -> Un
                 }
                 Line()
                 SwitchRow("Vibrate with the alarm", store.vibrate) { store.vibrate = it }
+                Line()
+                SwitchRow("Notify me 15 minutes before", store.soonNotice) {
+                    store.soonNotice = it
+                    Alarms.syncSoon(context)
+                    if (it) askToNotify()
+                }
+                Line()
+                OptionRow(
+                    "Ask if I'm still awake", if (store.awakeMinutes == 0) "Off" else "After ${store.awakeMinutes} min",
+                    open == "awake", { toggle("awake") },
+                ) {
+                    Choices(AWAKES.map { if (it == 0) "Off" else "$it min" }, AWAKES.indexOf(store.awakeMinutes)) {
+                        store.awakeMinutes = AWAKES[it]
+                        if (AWAKES[it] == 0) Alarms.endCheck(context) else askToNotify()
+                    }
+                }
             }
 
             Heading("Tap math")

@@ -27,23 +27,52 @@ data class Palette(
     val tint: Float = 0.34f,
 )
 
-/** Returns a theme with one bright colour on black. */
-private fun onBlack(name: String, accent: Color, onAccent: Color = Color(0xFF000000)) = Palette(
+/** Returns a theme with one colour on black. */
+private fun onBlack(name: String, accent: Color) = Palette(
     name, Color(0xFF000000), Color(0xFF1C1C1E), Color(0xFF38383A), Color(0xFF39393D),
-    Color(0xFFFFFFFF), Color(0xFFA1A1A8), accent, onAccent,
+    Color(0xFFFFFFFF), Color(0xFFA1A1A8), accent, Color(0xFF000000),
 )
 
-/** Every theme, starting with the default. A new one may also need a style in [splashFor]. */
+/**
+ * Every theme, starting with the default. A new one may also need a style in [splashFor].
+ *
+ * The colours are close to each other in brightness, so that no theme stands out from the rest.
+ */
 val THEMES = listOf(
-    onBlack("Orange", Color(0xFFFF9F0A)),
-    onBlack("Red", Color(0xFFC8141C), Color(0xFFFFFFFF)),
-    onBlack("Pink", Color(0xFFFF6482)),
-    onBlack("Green", Color(0xFF30DB5B)),
-    onBlack("Blue", Color(0xFF2B6BFF), Color(0xFFFFFFFF)),
+    onBlack("Orange", Color(0xFFEB933B)),
+    onBlack("Red", Color(0xFFDC4844)),
+    onBlack("Pink", Color(0xFFE37893)),
+    onBlack("Green", Color(0xFF5BB878)),
+    onBlack("Blue", Color(0xFF5793E6)),
     Palette(
-        "Grey", Color(0xFF232427), Color(0xFF323438), Color(0xFF4B4E54), Color(0xFF565960),
-        Color(0xFFFFFFFF), Color(0xFFB9BCC3), Color(0xFFD5D8DE), Color(0xFF17181A), 0.16f,
+        "Grey", Color(0xFF161719), Color(0xFF26282B), Color(0xFF404348), Color(0xFF484B51),
+        Color(0xFFFFFFFF), Color(0xFFABAEB5), Color(0xFFC3C7CE), Color(0xFF101113), 0.16f,
     ),
+)
+
+/** The [THEMES] again for when the gradient is on, with a hint of each colour in everything. */
+private val TINTED = listOf(
+    Palette(
+        "Orange", Color(0xFF0B0604), Color(0xFF261C13), Color(0xFF483A2E), Color(0xFF4C3C2F),
+        Color(0xFFFFFFFF), Color(0xFFB2A59A), Color(0xFFEB933B), Color(0xFF0D0602),
+    ),
+    Palette(
+        "Red", Color(0xFF0C0605), Color(0xFF281A19), Color(0xFF4B3835), Color(0xFF4F3A37),
+        Color(0xFFFFFFFF), Color(0xFFB5A3A0), Color(0xFFDC4844), Color(0xFF0E0504),
+    ),
+    Palette(
+        "Pink", Color(0xFF0B0607), Color(0xFF271A1D), Color(0xFF4A373B), Color(0xFF4E393D),
+        Color(0xFFFFFFFF), Color(0xFFB5A2A6), Color(0xFFE37893), Color(0xFF0E0506),
+    ),
+    Palette(
+        "Green", Color(0xFF050905), Color(0xFF162119), Color(0xFF324236), Color(0xFF344438),
+        Color(0xFFFFFFFF), Color(0xFF9EACA1), Color(0xFF5BB878), Color(0xFF030904),
+    ),
+    Palette(
+        "Blue", Color(0xFF05070C), Color(0xFF171F29), Color(0xFF343E4C), Color(0xFF364050),
+        Color(0xFFFFFFFF), Color(0xFF9FA9B6), Color(0xFF5793E6), Color(0xFF04070F),
+    ),
+    THEMES.last(),
 )
 
 /** Returns the style for the screen shown while the app opens. */
@@ -52,8 +81,9 @@ fun splashFor(index: Int): Int = when (themeAt(index).name) {
     else -> R.style.Splash_Black
 }
 
-/** Returns a theme by its place in [THEMES]. */
-fun themeAt(index: Int): Palette = THEMES[index.coerceIn(0, THEMES.lastIndex)]
+/** Returns a theme by its place in [THEMES], with tinted cards if the [gradient] is on. */
+fun themeAt(index: Int, gradient: Boolean = false): Palette =
+    (if (gradient) TINTED else THEMES)[index.coerceIn(0, THEMES.lastIndex)]
 
 /** Blends two themes, from [a] at 0 to [b] at 1. */
 fun mix(a: Palette, b: Palette, t: Float) = Palette(

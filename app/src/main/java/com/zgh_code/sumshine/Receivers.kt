@@ -16,10 +16,15 @@ class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val kind = intent.getIntExtra(Alarms.KIND, Alarms.WAKE)
         val id = intent.getIntExtra(Alarms.ID, 0)
-        if (kind == Alarms.REMIND) {
-            Reminder.show(context)
-            Alarms.syncReminder(context)
-            return
+        when (kind) {
+            Alarms.REMIND -> {
+                Reminder.show(context)
+                return Alarms.syncReminder(context)
+            }
+            Alarms.SOON -> return Notices.soon(context, id)
+            Alarms.SKIP -> return Alarms.skipSoon(context, id)
+            Alarms.ASK -> return Notices.ask(context)
+            Alarms.UP -> return Alarms.endCheck(context)
         }
         if (kind == Alarms.WAKE && Store.get(context).alarm(id)?.on != true) return
         RingService.holdAwake(context)
